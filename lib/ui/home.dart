@@ -150,7 +150,9 @@ class _SearchPageState extends State<SearchPage> {
     );
   }
 
-  // Decides what to show: loading spinner, error, or the list
+//===================================================================================================
+// Search Result
+//===================================================================================================
   Widget buildContent() {
     if (isLoading) {
       return const Center(child: CircularProgressIndicator());
@@ -164,7 +166,9 @@ class _SearchPageState extends State<SearchPage> {
     return buildList();
   }
 
-  // ── The scrollable list of country cards ───────────────────
+//===================================================================================================
+// Listview Builder
+//===================================================================================================
   Widget buildList() {
     return ListView.builder(
       itemCount: visibleCountries.length,
@@ -175,7 +179,9 @@ class _SearchPageState extends State<SearchPage> {
     );
   }
 
-  // ── One country card ───────────────────────────────────────
+//===================================================================================================
+// Container sa Country
+//===================================================================================================
   Widget buildCard(Country country) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
@@ -183,11 +189,11 @@ class _SearchPageState extends State<SearchPage> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.pink.shade300),
+        border: Border.all(color: const Color.fromARGB(255, 175, 71, 106)),
       ),
       child: Row(
         children: [
-          // Country flag image
+          // flag
           ClipRRect(
             borderRadius: BorderRadius.circular(8),
             child: Image.network(
@@ -201,7 +207,7 @@ class _SearchPageState extends State<SearchPage> {
 
           const SizedBox(width: 10),
 
-          // Country name, capital, population
+    
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -224,7 +230,9 @@ class _SearchPageState extends State<SearchPage> {
             ),
           ),
 
-          // Heart button — tap to save to favorites
+//===================================================================================================
+// Icon Heart
+//===================================================================================================
           IconButton(
             icon: const Icon(Icons.favorite_border,
                 color: Color.fromARGB(255, 209, 96, 134)),
